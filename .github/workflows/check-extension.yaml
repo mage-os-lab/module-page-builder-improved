@@ -38,7 +38,7 @@ jobs:
       - name: Audit resolved dependencies
         run: composer audit --locked --no-dev --abandoned=report
 
-  # The newest release of Mage-OS and Magento Open Source.
+  # The newest Mage-OS release (3.x: upstream 2.4.9, Page Builder 2.2.7).
   compute-matrix:
     runs-on: ubuntu-latest
     outputs:
@@ -50,11 +50,11 @@ jobs:
       - uses: graycoreio/github-actions-magento2/supported-version@25def119d7a0f0aa5164e4780a604fb42b259d04 # v9.3.0
         id: supported
         with:
-          project: ecosystem
+          project: mage-os
           kind: latest
 
   # The oldest combination composer.json allows: Magento Open Source 2.4.8 (magento/framework 103.0.8) on PHP
-  # 8.3, with Page Builder 2.2.6. The matrix above runs the newest release on the PHP version the action
+  # 8.3, with Page Builder 2.2.6. The Mage-OS matrix above runs the newest release on the PHP version the action
   # pairs with it, so without this the floor would never see the compile and integration jobs. Raise it together with the magento/framework and php
   # constraints, never on its own.
   compute-lowest-matrix:
