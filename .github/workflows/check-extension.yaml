@@ -170,6 +170,9 @@ jobs:
     uses: graycoreio/github-actions-magento2/.github/workflows/check-extension.yaml@25def119d7a0f0aa5164e4780a604fb42b259d04 # v9.3.0
     with:
       matrix: ${{ needs.compute-matrix.outputs.matrix }}
+      # The default mirror (https://mirror.mage-os.org/) only proxies magento/* packages; the
+      # mage-os/project-community-edition metapackage is published to https://repo.mage-os.org/.
+      magento_repository: https://repo.mage-os.org/
 
   check-extension-lowest:
     needs: compute-lowest-matrix
